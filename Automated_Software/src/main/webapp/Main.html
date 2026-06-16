@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>University Portal | AutoSoft</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      animation: bgMove 10s ease infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% { background: linear-gradient(135deg, #89f7fe, #66a6ff); }
+      100% { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+    }
+
+    /* Floating background orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      animation: floatOrb 10s infinite ease-in-out;
+    }
+    .orb1 { width: 200px; height: 200px; background: #00f2fe; top: 10%; left: 15%; }
+    .orb2 { width: 250px; height: 250px; background: #4facfe; bottom: 15%; right: 10%; }
+    .orb3 { width: 150px; height: 150px; background: #6a11cb; bottom: 25%; left: 5%; }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-30px); }
+    }
+
+    /* Main container */
+    .portal-container {
+      text-align: center;
+      color: white;
+      z-index: 1;
+    }
+
+    .portal-container h1 {
+      margin-bottom: 40px;
+      font-size: 32px;
+      letter-spacing: 1px;
+    }
+
+    /* Card layout */
+    .card-wrapper {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .login-card {
+      width: 260px;
+      padding: 35px 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      transition: 0.4s ease;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .login-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+    }
+
+    .login-card .icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .login-card h2 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .login-card p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Different gradients */
+    .admin-card {
+      background: linear-gradient(145deg, rgba(255,81,47,0.6), rgba(221,36,118,0.6));
+    }
+
+    .student-card {
+      background: linear-gradient(145deg, rgba(17,153,142,0.6), rgba(56,239,125,0.6));
+    }
+
+    .register-link {
+      display: block;
+      margin-top: 30px;
+      color: white;
+      text-decoration: underline;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="portal-container">
+    <h1>🎓 University Portal</h1>
+
+    <div class="card-wrapper">
+      
+      <a href="login.html" class="login-card admin-card">
+        <div class="icon">👨‍💼</div>
+        <h2>Admin Login</h2>
+        <p>Manage students, results & attendance</p>
+      </a>
+
+      <a href="studentLogin.jsp" class="login-card student-card">
+        <div class="icon">🎓</div>
+        <h2>Student Login</h2>
+        <p>View results, attendance & profile</p>
+      </a>
+
+    </div>
+
+    <a href="studentRegister.jsp" class="register-link">New Student? Register Here</a>
+  </div>
+
+</body>
+</html>
